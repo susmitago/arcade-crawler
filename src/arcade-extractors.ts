@@ -132,7 +132,7 @@ export async function extractMonthlyGames(frame: Frame) {
 
     for (const card of rawCards) {
         const accessCode = card.text.match(/Access\s*code\s*:\s*([a-z0-9-]+)/i)?.[1] ?? null;
-        const pointsMatch = card.text.match(/Arcade\s*points?\s*:\s*(\d+)/i);
+        const pointsMatch = card.text.match(/Arcade\s*points?\s*:\s*(\d+(?:\.\d+)?)/i);
         const normalizedJoinUrl = normalizeGameJoinUrl(card.joinUrl, frameUrl);
 
         if (!card.title || !accessCode || !pointsMatch || !normalizedJoinUrl) {
